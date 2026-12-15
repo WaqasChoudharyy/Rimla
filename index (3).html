@@ -1,0 +1,103 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Princess Rimla</title>
+<meta name="claude:search" content="A storybook-style surprise page for Rimla. Open the royal gate to hear a music box waltz, turn over cards, read a letter and shower rose petals. Deep plum night sky with gold lettering.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+/* layout: one centred storybook column, gate first, then chapters */
+:root{--night:#1d0b2b;--plum:#341447;--rose:#f2a7c3;--gold:#f0cd7a;--pearl:#fff4ee;--script:'Great Vibes',cursive;--serif:'Cormorant Garamond',Georgia,serif;color-scheme:dark}
+body{margin:0;background:var(--night);color:var(--pearl);font:500 1.25rem/1.55 var(--serif);text-align:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main,.gate{max-width:680px;margin:0 auto}
+section{padding-block:56px}
+h1,h2{font-family:var(--script);font-weight:400;color:var(--gold);margin:0;line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(3.6rem,18vw,7rem);text-shadow:0 0 28px rgba(240,205,122,.45)}
+h2{font-size:2.8rem;margin-bottom:20px}
+button{font:600 1.15rem var(--serif);cursor:pointer;border-radius:40px;border:1px solid var(--gold);background:var(--gold);color:var(--night);padding:13px 30px}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.gate{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px}
+.gate svg{width:min(260px,70vw)}
+.crown{width:120px;animation:drop 1.6s ease-out both}
+@keyframes drop{from{transform:translateY(-60px) rotate(-12deg)}to{transform:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{min-height:170px;border-radius:120px 120px 16px 16px;background:var(--plum);color:var(--pearl);border:1px solid var(--gold);padding:34px 16px 18px;font-size:1.2rem;transition:transform .25s}
+.card b{display:block;font:400 2.1rem var(--script);color:var(--rose)}
+.card.open{background:var(--pearl);color:var(--plum);transform:translateY(-4px)}
+.card.open b{color:#9c2f63}
+.letter{background:var(--pearl);color:var(--plum);border-radius:6px;padding:34px 24px;outline:1px solid var(--gold);outline-offset:8px;text-align:left;font-size:1.3rem}
+.letter h2{color:#9c2f63}
+#mute{position:fixed;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:8px 16px;font-size:1rem;z-index:3}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<canvas id="sky"></canvas>
+<div class="gate" id="gate">
+ <svg viewBox="0 0 200 210" aria-hidden="true" fill="none" stroke="#f0cd7a" stroke-width="2">
+  <path d="M20 200V100C20 45 60 20 100 8c40 12 80 37 80 92v100z" fill="#341447"/><path d="M100 8v192M38 200V104c0-38 28-58 62-72 34 14 62 34 62 72v96"/>
+  <circle cx="88" cy="128" r="4" fill="#f0cd7a"/><circle cx="112" cy="128" r="4" fill="#f0cd7a"/>
+ </svg>
+ <p>This little kingdom opens for one person only.</p>
+ <h2>Princess Rimla</h2>
+ <button id="enter">Open the royal gate</button>
+</div>
+<main id="story" hidden>
+ <section>
+  <svg class="crown" viewBox="0 0 120 80" aria-hidden="true"><path d="M10 66 4 18l32 24L60 6l24 36 32-24-6 48z" fill="#f0cd7a"/><rect x="10" y="69" width="100" height="8" rx="3" fill="#f0cd7a"/><circle cx="60" cy="52" r="7" fill="#f2a7c3"/><circle cx="32" cy="55" r="4" fill="#fff4ee"/><circle cx="88" cy="55" r="4" fill="#fff4ee"/></svg>
+  <h1>Rimla</h1>
+  <p><i>Once upon a time, someone very special walked into my life.<br>Since then, ordinary days have felt a little like a fairytale.</i></p>
+ </section>
+ <section>
+  <h2>Why you're my princess</h2>
+  <p>Tap each card.</p>
+  <div class="cards">
+   <button class="card" data-t="Your smile" data-m="It can turn my worst day into a good one."></button>
+   <button class="card" data-t="Your heart" data-m="Kind, soft, and more precious than any jewel in a crown."></button>
+   <button class="card" data-t="Your presence" data-m="Wherever you are, that place starts to feel like home."></button>
+   <button class="card" data-t="Just you" data-m="No reason needed. You are special exactly as you are."></button>
+  </div>
+ </section>
+ <section>
+  <div class="letter">
+   <h2>Dear Rimla,</h2>
+   <p>I could not give you a real castle, so I built you a small one here.</p>
+   <p>You came into my life and quietly became someone very special. I want you to know that you are valued, you are cherished, and you deserve to feel like royalty every single day.</p>
+   <p>Yours, always</p>
+  </div>
+ </section>
+ <section>
+  <h2>One last royal wish</h2>
+  <button id="petals">Shower the princess with petals</button>
+  <p id="wish" aria-live="polite"></p>
+ </section>
+</main>
+<button id="mute" hidden>Music off</button>
+<script>
+const $=id=>document.getElementById(id);
+const c=$('sky'),g=c.getContext('2d');let stars=[],petals=[],W,H;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){W=c.width=innerWidth;H=c.height=innerHeight;stars=Array.from({length:70},()=>[Math.random()*W,Math.random()*H,Math.random()*1.6+.4,Math.random()*6])}
+size();addEventListener('resize',size);
+function draw(t){g.clearRect(0,0,W,H);g.fillStyle='#f0cd7a';
+ for(const s of stars){g.globalAlpha=still?.5:.3+.35*Math.sin(t/700+s[3]);g.beginPath();g.arc(s[0],s[1],s[2],0,7);g.fill()}
+ g.globalAlpha=.9;g.fillStyle='#f2a7c3';
+ petals=petals.filter(p=>p.y<H+20);
+ for(const p of petals){p.y+=p.v;p.a+=.03;p.x+=Math.sin(p.a);g.beginPath();g.ellipse(p.x,p.y,p.r,p.r*.6,p.a,0,7);g.fill()}
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+// original music-box waltz, generated in the browser
+let ac,out,on=false,timer;
+const mel=[76,79,84,83,79,76,77,81,86,84,81,77,76,79,84,88,86,83,84,79,76,72,0,0];
+const bass=[48,53,48,55,53,55,48,48];let step=0,next=0;
+function note(m,t,d,v){if(!m)return;const f=440*2**((m-69)/12);for(const[k,a]of[[1,1],[3,.15]]){const o=ac.createOscillator(),n=ac.createGain();o.frequency.value=f*k;n.gain.setValueAtTime(0,t);n.gain.linearRampToValueAtTime(v*a,t+.01);n.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(n).connect(out);o.start(t);o.stop(t+d)}}
+function play(){while(next<ac.currentTime+.3){note(mel[step%24],next,1.4,.16);if(step%3==0)note(bass[(step/3)%8],next,1.6,.12);else{note(bass[Math.floor(step/3)%8]+16,next,.6,.04)}step++;next+=.42}}
+function music(state){on=state;$('mute').textContent=on?'Music off':'Music on';clearInterval(timer);
+ if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();out=ac.createGain();out.connect(ac.destination)}
+ out.gain.value=on?1:0;if(on){ac.resume();next=ac.currentTime+.05;timer=setInterval(play,100)}}
+$('enter').onclick=()=>{$('gate').hidden=true;$('story').hidden=false;$('mute').hidden=false;scrollTo(0,0);music(true);rain(60)};
+$('mute').onclick=()=>music(!on);
+function rain(n){if(still)return;for(let i=0;i<n;i++)petals.push({x:Math.random()*W,y:-Math.random()*H,v:1.2+Math.random()*2,r:5+Math.random()*6,a:Math.random()*6})}
+$('petals').onclick=()=>{rain(150);$('wish').textContent='May you always smile like this, my princess.'};
+document.querySelectorAll('.card').forEach(b=>{const show=o=>{b.classList.toggle('open',o);b.setAttribute('aria-pressed',o);b.innerHTML='<b>'+b.dataset.t+'</b>'+(o?b.dataset.m:'♡')};show(false);b.onclick=()=>show(!b.classList.contains('open'))});
+</script>
